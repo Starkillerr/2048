@@ -1,0 +1,133 @@
+.game-wrapper {
+  font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #faf8ef;
+  min-height: 100vh;
+  color: #776e65;
+}
+
+.game-header {
+  width: 400px;
+  margin-bottom: 10px;
+}
+
+.title-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-title {
+  font-size: 80px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.score-container {
+  background: #bbada0;
+  padding: 10px 25px;
+  border-radius: 6px;
+  color: white;
+  text-align: center;
+  min-width: 60px;
+}
+
+.score-label {
+  display: block;
+  font-size: 13px;
+  color: #eee4da;
+}
+
+.score-value {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.restart-button, .retry-button {
+  background: #8f7a66;
+  color: #f9f6f2;
+  border: none;
+  border-radius: 3px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.grid-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 80px); 
+  grid-template-rows: repeat(4, 80px);
+  gap: 15px;
+  background: #bbada0;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.cell.empty {
+  background: rgba(238, 228, 218, 0.35);
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.cell.tile {
+  position: relative;
+  z-index: 2;
+  width: 80px;
+  height: 80px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-weight: bold;
+  border-radius: 3px;
+}
+.value-2 { background: #eee4da; color: #776e65; }
+.value-4 { background: #ede0c8; color: #776e65; }
+.value-8 { background: #f2b179; color: white; }
+.value-16 { background: #f59563; color: white; }
+.value-32 { background: #f67c5f; color: white; }
+.value-64 { background: #f65e3b; color: white; }
+.value-128 { background: #edcf72; color: white; font-size: 30px; }
+.value-256 { background: #edcc61; color: white; font-size: 30px; }
+.value-512 { background: #edc850; color: white; font-size: 30px; }
+.value-1024 { background: #edc53f; color: white; font-size: 25px; }
+.value-2048 { background: #edc22e; color: white; font-size: 25px; }
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(238, 228, 218, 0.73);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  border-radius: 6px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.status-message {
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
